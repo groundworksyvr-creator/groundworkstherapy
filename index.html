@@ -96,7 +96,11 @@
   @media(max-width:760px){.svc-grid{grid-template-columns:1fr;}}
 
   /* RATES */
-  .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:900px;margin:0 auto;}
+  .rates{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1100px;margin:0 auto;}
+  a.rate{text-decoration:none;color:inherit;display:block;transition:transform .2s ease,border-color .2s ease;}
+  a.rate:hover{transform:translateY(-4px);border-color:var(--gold);}
+  .rate .rate-cta{margin-top:18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);}
+  @media(max-width:1000px){.rates{grid-template-columns:repeat(2,1fr);}}
   .rate{background:#fff;border:1px solid var(--line);border-radius:4px;padding:38px 32px;text-align:center;}
   .rate .len{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);}
   .rate .price{font-family:var(--serif);font-weight:600;font-size:clamp(38px,4.6vw,54px);color:var(--ink);margin-top:14px;line-height:1;}
@@ -135,8 +139,10 @@
   #gw-review-slide.fade{opacity:0;}
   .quote .stars-sm{color:var(--gold);letter-spacing:3px;font-size:15px;margin-bottom:12px;}
   .dots{display:flex;gap:9px;justify-content:center;margin-top:34px;}
-  .dots span{width:8px;height:8px;border-radius:50%;background:rgba(245,242,234,.28);transition:background .3s;}
-  .dots span.on{background:var(--gold);}
+  .dots{flex-wrap:wrap;gap:2px !important;}
+  .dots button{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;position:relative;}
+  .dots button::before{content:"";position:absolute;left:9px;top:9px;width:8px;height:8px;border-radius:50%;background:rgba(245,242,234,.28);transition:background .3s;}
+  .dots button.on::before{background:var(--gold);}
   .testi .cta{Text-align:center;margin-top:64px;text-align:center;}
 
   /* ICBC */
@@ -153,13 +159,20 @@
 
   /* VIDEO */
   .videos{background:var(--cream-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .video-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:22px;align-items:start;}
+  .vcard{margin:0;}
+  .video.video-short{aspect-ratio:9/16;}
+  .vcard figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px 0;}
+  .vcard .vlab{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  .vcard figcaption a{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;}
+  .vcard figcaption a:hover{text-decoration:underline;}
   .video{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--green-deep);}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
   .video-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(155deg,var(--green),var(--green-deep));}
   .video-ph .play{width:56px;height:56px;border-radius:50%;background:rgba(245,242,234,.12);border:1px solid rgba(245,242,234,.4);display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:17px;padding-left:4px;}
   .video-ph span{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,242,234,.75);}
-  @media(max-width:820px){.video-grid{grid-template-columns:1fr;}}
+  @media(max-width:900px){.video-grid{grid-template-columns:1fr 1fr;}.vcard-wide{grid-column:1/-1;}}
+  @media(max-width:520px){.video-grid{grid-template-columns:1fr;}.video.video-short{max-width:360px;margin:0 auto;}}
 
   /* FAQ */
   .faq{max-width:860px;margin:0 auto;}
@@ -300,9 +313,10 @@
       <h2>Simple, transparent pricing</h2>
     </div>
     <div class="rates reveal">
-      <div class="rate"><div class="len">45 Minutes</div><div class="price">$120</div><div class="gst">+ GST · $126 total</div></div>
-      <div class="rate"><div class="len">60 Minutes</div><div class="price">$140</div><div class="gst">+ GST · $147 total</div></div>
-      <div class="rate"><div class="len">90 Minutes</div><div class="price">$210</div><div class="gst">+ GST · $220.50 total</div></div>
+      <a class="rate" href="https://risebewellness.janeapp.com/#/staff_member/21/treatment/42" target="_blank" rel="noopener"><div class="len">45 Minutes</div><div class="price">$120</div><div class="gst">+ GST · $126.00 total</div><div class="rate-cta">Book 45 min →</div></a>
+      <a class="rate" href="https://risebewellness.janeapp.com/#/staff_member/21/treatment/44" target="_blank" rel="noopener"><div class="len">60 Minutes</div><div class="price">$140</div><div class="gst">+ GST · $147.00 total</div><div class="rate-cta">Book 60 min →</div></a>
+      <a class="rate" href="https://risebewellness.janeapp.com/#/staff_member/21/treatment/117" target="_blank" rel="noopener"><div class="len">75 Minutes</div><div class="price">$166.67</div><div class="gst">+ GST · $175.00 total</div><div class="rate-cta">Book 75 min →</div></a>
+      <a class="rate" href="https://risebewellness.janeapp.com/#/staff_member/21/treatment/118" target="_blank" rel="noopener"><div class="len">90 Minutes</div><div class="price">$190</div><div class="gst">+ GST · $199.50 total</div><div class="rate-cta">Book 90 min →</div></a>
     </div>
   </div>
 </section>
@@ -373,7 +387,7 @@
     </div>
     <div class="quote-list" id="gw-reviews">
       <div class="quote" id="gw-review-slide" aria-live="polite">
-        <blockquote id="gw-review-text">Loading recent Google reviews&hellip;</blockquote>
+        <blockquote id="gw-review-text">Since seeing Ben at Groundworks Therapy, I'm completely pain free.</blockquote>
         <div class="who" id="gw-review-who"></div>
       </div>
       <div class="dots" id="gw-review-dots" aria-hidden="true"></div>
@@ -412,11 +426,18 @@
       <p>Short videos on how the body actually moves, how injuries heal, and how to build back stronger.</p>
     </div>
     <div class="video-grid reveal">
-      <!-- HOW TO EMBED: replace a placeholder div with:
-           <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Groundworks Therapy video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div> -->
-      <div class="video video-ph"><div class="play">&#9654;</div><span>Video coming soon</span></div>
-      <div class="video video-ph"><div class="play">&#9654;</div><span>Video coming soon</span></div>
-      <div class="video video-ph"><div class="play">&#9654;</div><span>Video coming soon</span></div>
+      <figure class="vcard vcard-wide">
+        <div class="video video-wide"><iframe src="https://www.youtube.com/embed/fzdY-p-Fjpc?rel=0&amp;playsinline=1" title="Groundworks Therapy video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <figcaption><span class="vlab">Video</span><a href="https://www.youtube.com/watch?v=fzdY-p-Fjpc" target="_blank" rel="noopener">Open in YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="vcard vcard-short">
+        <div class="video video-short"><iframe src="https://www.youtube.com/embed/EPL2LL5SORU?rel=0&amp;playsinline=1" title="Groundworks Therapy short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <figcaption><span class="vlab">Short</span><a href="https://www.youtube.com/shorts/EPL2LL5SORU" target="_blank" rel="noopener">Open in YouTube ↗</a></figcaption>
+      </figure>
+      <figure class="vcard vcard-short">
+        <div class="video video-short"><iframe src="https://www.youtube.com/embed/lFi7RQOIiIk?rel=0&amp;playsinline=1" title="Groundworks Therapy short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+        <figcaption><span class="vlab">Short</span><a href="https://www.youtube.com/shorts/lFi7RQOIiIk" target="_blank" rel="noopener">Open in YouTube ↗</a></figcaption>
+      </figure>
     </div>
     <div class="reveal" style="margin-top:40px;text-align:center;">
       <a class="btn btn-outline-green" href="https://www.youtube.com/@Groundworkstherapy" target="_blank" rel="noopener">Watch on YouTube</a>
@@ -585,73 +606,105 @@
 </script>
 
 <script>
-  /* ============================================================
-     GOOGLE REVIEWS — LIVE FEED + ROTATION
-     Setup (one time):
-     1. console.cloud.google.com → create project → enable "Places API (New)"
-     2. Create an API key → restrict it to HTTP referrer https://groundworkstherapy.ca/*
-     3. Paste the key below. Reviews then load fresh on every visit —
-        new reviews appear automatically, no site edits needed.
-     Note: Google's API returns up to 5 reviews; the carousel rotates
-     through everything it receives.
-     ============================================================ */
-  var GW_CONFIG = {
-    googleApiKey: "PASTE_YOUR_GOOGLE_API_KEY_HERE",
-    searchQuery: "Groundworks Therapy 7300 Edmonds Street Burnaby"
-  };
+  /* GOOGLE REVIEWS: patient reviews copied from Groundworks Therapy's Google profile.
+     To add a new review, add {"name": "...", "text": "..."} to this list. */
+  var GW_REVIEWS = [
+  {
+    "name": "Melissa Angelo",
+    "text": "Since seeing Ben at Groundworks Therapy, I'm completely pain free. As a lash technician, I used to think the tension headaches and back pain were just something I'd have to live with."
+  },
+  {
+    "name": "Joko Hermawan",
+    "text": "I've been working with Ben for almost 3 years, and he's been a huge help with my injuries and mobility. I do Olympic weightlifting, so my shoulders, hips, and knees take a lot of stress."
+  },
+  {
+    "name": "Stevie Fung",
+    "text": "Ben is an excellent therapist. Not only does he help address any issues I'm having with manual work, he also takes the time to explain the probable causes and provides suggestions/exercise to help me treat it at home. Highly recommended!"
+  },
+  {
+    "name": "Erwin Lo",
+    "text": "Ben is easily one of the best massage therapists I've worked with. He really takes a whole-body approach instead of just focusing on the symptoms."
+  },
+  {
+    "name": "Jhelicho",
+    "text": "I've been seeing Ben Tsang for the past six years, and I can't recommend him enough. He has consistently helped me manage and relieve my body pain with his exceptional knowledge, skill, and professionalism."
+  },
+  {
+    "name": "Leslie Lam",
+    "text": "I train six days a week, so my body is constantly dealing with aches and pains. Eventually, I decided it was time to do something about it and booked my first appointment with Ben."
+  },
+  {
+    "name": "Nina Park",
+    "text": "I've had a really great experience with Ben. He always takes the time to think from the patient's perspective and genuinely tries to find the root cause of the problem rather than just treating the painful area."
+  },
+  {
+    "name": "Tuan B",
+    "text": "I've had great experiences with Ben Tsang. He's an incredibly knowledgeable massage therapist who takes the time to understand what's going on with your body instead of just treating the symptoms."
+  },
+  {
+    "name": "Ric Mayandia",
+    "text": "Ben has consistently exceeded my expectations with his RMT treatments. He played a significant role in my injury recovery through his expertise, professionalism, and dedication to his work. The new location is also excellent."
+  },
+  {
+    "name": "Anna A",
+    "text": "I'm so excited for Ben opening his place. I've been seeing him for over 4 years and I follow him to whatever place he goes. Ben is very knowledgeable, takes time to understand the issue and really cares."
+  },
+  {
+    "name": "L Ox",
+    "text": "Ben goes above and beyond with his work. He always goes into depth when I have any issues and gives me stuff to work on between sessions. Really great guy that I have recommended to all my friends."
+  },
+  {
+    "name": "Jekamiah Salcedo",
+    "text": "I've been seeing Ben for a while now and can genuinely say he's made such a big difference for me. Before finding him, I was seeing a few other RMTs. I would usually feel better right after the appointment, but within a few hours or a day…"
+  },
+  {
+    "name": "J Gill",
+    "text": "Ben is amazing and extremely helpful. Been a client of his for 6 years now. Extremely insightful and recommended."
+  },
+  {
+    "name": "Jyoung604",
+    "text": "Ben is a knowledgeable person. I recommend anyone to have him as your RMT."
+  }
+];
 
   (function(){
     var textEl=document.getElementById('gw-review-text'),
         whoEl=document.getElementById('gw-review-who'),
         slide=document.getElementById('gw-review-slide'),
-        dotsEl=document.getElementById('gw-review-dots');
-    if(!textEl) return;
+        dotsEl=document.getElementById('gw-review-dots'),
+        list=GW_REVIEWS, i=0, timer=null;
+    if(!textEl||!list.length) return;
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-    var FALLBACK=[{text:"Patients' Google reviews will appear here automatically once the review feed is connected.",who:"Groundworks Therapy",rating:5}];
+    dotsEl.removeAttribute('aria-hidden');
+    list.forEach(function(_,n){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label','Show review '+(n+1)+' of '+list.length);
+      b.addEventListener('click',function(){ show(n); restart(); });
+      dotsEl.appendChild(b);
+    });
+    var dots=dotsEl.children;
 
-    function render(list){
-      var i=0;
-      dotsEl.innerHTML=list.map(function(_,n){return '<span'+(n===0?' class="on"':'')+'></span>';}).join('');
-      var dots=dotsEl.children;
-      function show(n){
-        slide.classList.add('fade');
-        setTimeout(function(){
-          var r=list[n];
-          var stars=r.rating?'<div class="stars-sm">'+'★'.repeat(Math.round(r.rating))+'</div>':'';
-          textEl.innerHTML=stars+r.text;
-          whoEl.textContent=r.who?'— '+r.who:'';
-          for(var d=0;d<dots.length;d++) dots[d].className=(d===n)?'on':'';
-          slide.classList.remove('fade');
-        },500);
-      }
-      show(0);
-      if(list.length>1) setInterval(function(){ i=(i+1)%list.length; show(i); },8000);
+    function paint(n){
+      textEl.textContent=list[n].text;
+      whoEl.textContent=list[n].name+' \u00b7 Google review';
+      for(var d=0;d<dots.length;d++) dots[d].className=(d===n)?'on':'';
+      i=n;
     }
-
-    function trim(s){ s=(s||'').trim(); return s.length>260 ? s.slice(0,257).replace(/\s+\S*$/,'')+'…' : s; }
-
-    if(!GW_CONFIG.googleApiKey || GW_CONFIG.googleApiKey.indexOf('PASTE_')===0){ render(FALLBACK); return; }
-
-    fetch('https://places.googleapis.com/v1/places:searchText',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','X-Goog-Api-Key':GW_CONFIG.googleApiKey,'X-Goog-FieldMask':'places.id'},
-      body:JSON.stringify({textQuery:GW_CONFIG.searchQuery})
-    })
-    .then(function(r){return r.json();})
-    .then(function(d){
-      if(!d.places||!d.places.length) throw 0;
-      return fetch('https://places.googleapis.com/v1/places/'+d.places[0].id+'?fields=reviews,rating,userRatingCount',{
-        headers:{'X-Goog-Api-Key':GW_CONFIG.googleApiKey}
-      });
-    })
-    .then(function(r){return r.json();})
-    .then(function(d){
-      var revs=(d.reviews||[]).filter(function(r){return r.text&&r.text.text;}).map(function(r){
-        return {text:trim(r.text.text), who:(r.authorAttribution&&r.authorAttribution.displayName)||'Google review', rating:r.rating};
-      });
-      render(revs.length?revs:FALLBACK);
-    })
-    .catch(function(){ render(FALLBACK); });
+    function show(n){
+      n=((n%list.length)+list.length)%list.length;
+      if(reduce){ paint(n); return; }
+      slide.classList.add('fade');
+      setTimeout(function(){ paint(n); slide.classList.remove('fade'); },500);
+    }
+    function restart(){
+      clearInterval(timer);
+      if(list.length>1) timer=setInterval(function(){ show(i+1); },7000);
+    }
+    slide.addEventListener('mouseenter',function(){ clearInterval(timer); });
+    slide.addEventListener('mouseleave',restart);
+    paint(0); restart();
   })();
 </script>
 </body>
