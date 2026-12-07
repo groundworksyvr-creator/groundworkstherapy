@@ -35,9 +35,9 @@ Audited: `index.html` in this repo, 7 December 2026. No changes have been made t
 | "Book a Session" hero button | Yes, just (bottom edge at 705px of 844) |
 | "New ICBC Patients" button | Yes at 390px; **no** at 360px wide |
 | Click-to-call phone link | **No.** The first one is about 13,000px down the page |
-| Direct billing info | **No.** Sun Life, GreenShield and Pacific Blue Cross aren't named anywhere on the site. "Direct billing" shows up once, inside a closed FAQ answer |
+| Direct billing info | **No.** None of the plans you direct bill (Sun Life, GreenShield, Pacific Blue Cross and others) are named anywhere on the site. "Direct billing" shows up once, inside a closed FAQ answer |
 | Location ("Burnaby", "Edmonds") | **No.** First shown in the section below the hero |
-| Which days Ben works | **Nowhere on the page.** "Wednesday" and "Friday" never appear |
+| Which days Ben works | **Nowhere on the page.** "Wednesday", "Friday" and "Saturday" never appear |
 | Star rating or review count | **No** |
 
 The hero spends most of its height on the 150px emblem (the nav already shows the logo) and a tagline. Nothing up top tells a visitor *where*, *when*, *whether insurance is billed* or *how to call*.
@@ -57,9 +57,9 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 
 ### 2. Direct billing and insurers are invisible
 
-- **What's wrong:** Sun Life, GreenShield and Pacific Blue Cross aren't mentioned anywhere. The only billing text is a closed FAQ saying "Direct billing is available for many extended health plans", which sounds like a maybe. ICBC is covered well, but nothing near the top mentions it either.
+- **What's wrong:** None of the plans you direct bill are mentioned anywhere (Sun Life, GreenShield, Pacific Blue Cross, plus the other extended health plans you're approved for). The only billing text is a closed FAQ saying "Direct billing is available for many extended health plans", which sounds like a maybe. ICBC is covered well, but nothing near the top mentions it either.
 - **Why it matters:** "Do you direct bill my plan?" is one of the first things RMT patients check, and people searching for "Pacific Blue Cross massage Burnaby" or "direct billing RMT Burnaby" have nothing on your page to match. It's a free trust and conversion signal you aren't using.
-- **Fix:** Add a short line in the hero ("Direct billing: Sun Life, GreenShield, Pacific Blue Cross and ICBC"), a small "Insurance and direct billing" block near the rates, and a rewritten FAQ answer that names the insurers. Add the same facts to the schema (issue 7).
+- **Fix:** Add a short line in the hero naming the best-known plans plus ICBC (for example "Direct billing to Sun Life, GreenShield, Pacific Blue Cross, ICBC and more"), a small "Insurance and direct billing" block near the rates listing every plan you bill, and a rewritten FAQ answer that names them. Plan names are what people search for, so the full list is worth showing. Add the same facts to the schema (issue 7).
 - **Effort:** S
 
 ### 3. No way to call from the top of the page, and ICBC inquiries are email-only
@@ -78,7 +78,7 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 - **Why it matters:** The title and H1 are the strongest on-page signals for "RMT Burnaby" and "massage therapy near Edmonds". Right now the main keyword phrase only appears in body copy.
 - **Fix (example wording, to agree with you first):**
   - Title: `RMT in Burnaby (Edmonds) | Groundworks Therapy, Ben Tsang` (57 characters)
-  - Meta description: `Registered massage therapy with Ben Tsang, RMT, at Rise & Be Wellness on Edmonds St, Burnaby. Direct billing to Sun Life, GreenShield, PBC and ICBC.`
+  - Meta description: `Registered massage therapy with Ben Tsang, RMT, at Rise & Be Wellness on Edmonds St, Burnaby. Wed, Fri and Sat. Direct billing to most extended health plans and ICBC.` (final wording once the plan list and weekday hours are confirmed)
   - H1: keep the tagline visually, but make the H1 read "Registered massage therapy in Burnaby" with "Assess. Treat. Rebuild." as the display line, or the other way round, without changing the look.
   - ICBC H2: "ICBC massage therapy in Burnaby".
 - **Effort:** S
@@ -92,9 +92,10 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 
 ### 6. Your days and hours aren't on the page, and the building hours look like clinic hours
 
-- **What's wrong:** Nothing says Ben is in on Wednesdays and Fridays. The Visit section has a gold-topped card reading "Regular hours: Mon–Fri · 8:30am – 5:00pm". That's the Regus front desk's hours, but it reads like your opening hours.
+- **What's wrong:** Nothing says Ben is in on Wednesdays, Fridays and Saturdays (Saturday 8am to 2pm). The Visit section has a gold-topped card reading "Regular hours: Mon–Fri · 8:30am – 5:00pm". That's the Regus front desk's hours, but it reads like your opening hours.
 - **Why it matters:** Patients may expect Monday appointments and bounce off Jane when there aren't any. Google also compares your website hours with your Google Business Profile, and a mismatch weakens local trust.
-- **Fix:** Add "Treating Wednesdays and Fridays" (with times) near the top and in the Visit section. Rename the access cards to "Front desk staffed (Mon to Fri, 8:30 to 5)" and so on. Add `openingHoursSpecification` to the schema.
+- **Saturdays need extra care:** the site says the lobby and elevators are locked all weekend, so every Saturday patient has to wait at the ground-floor elevators to be brought up. That should be stated clearly in the booking flow area and the Visit section, not only in the after-hours card. Saturday morning is also a strong slot for people who work weekdays, so it's worth highlighting.
+- **Fix:** Add "Treating Wednesdays, Fridays and Saturdays" (with times) near the top and in the Visit section. Rename the access cards to "Front desk staffed (Mon to Fri, 8:30 to 5)" and so on. Add `openingHoursSpecification` to the schema.
 - **Effort:** S
 
 ### 7. The schema is valid but thin, and has a couple of risky details
@@ -102,7 +103,7 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 - **What's wrong:** Both JSON-LD blocks parse and use real schema.org types (`MedicalBusiness`, `FAQPage`). But:
   - No `openingHoursSpecification`, `image`, `logo` or `hasMap`. Google's local business guidance recommends hours and an image, and the Rich Results Test flags a missing image.
   - `"medicalSpecialty": "PhysicalTherapy"` tells Google you're a physiotherapy business. Better to remove it.
-  - No `paymentAccepted` or insurer information, and no `makesOffer` for the four session lengths and prices.
+  - No `paymentAccepted` or direct billing information, and no `makesOffer` for the four session lengths and prices.
   - `sameAs` uses a short `maps.app.goo.gl` link. The full Google Maps place URL (with the CID) is a stronger match to your Business Profile.
   - FAQ schema text doesn't match the visible answers word for word, and there's an em dash in the visible text. Note: since 2023 Google only shows FAQ rich results for a small set of government and health authority sites, so expect no FAQ snippets in search. The markup is still harmless and helps AI search tools.
   - The address is written three different ways across the page ("Inside Rise & Be Wellness", "inside Regus", "Unit 800 (8th Floor) - 7300 Edmonds Street"). Name, address and phone should match your Google Business Profile exactly.
@@ -186,8 +187,8 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 In order:
 
 1. **Extract and shrink images** (issue 1). Biggest speed win.
-2. **Mobile hero rework** (issues 3, 9): facts line ("Edmonds, Burnaby · Wed and Fri · Direct billing"), Book + Call buttons, smaller emblem on phones, hero visible without JavaScript, sticky Book/Call bar.
-3. **Billing and hours content** (issues 2, 6): insurer names, "Wednesdays and Fridays", relabel the building-hours cards.
+2. **Mobile hero rework** (issues 3, 9): facts line ("Edmonds, Burnaby · Wed, Fri and Sat · Direct billing"), Book + Call buttons, smaller emblem on phones, hero visible without JavaScript, sticky Book/Call bar.
+3. **Billing and hours content** (issues 2, 6): full plan list, "Wednesdays, Fridays and Saturdays", Saturday arrival instructions, relabel the building-hours cards.
 4. **Title, meta description, H1, ICBC heading** (issue 4).
 5. **Schema quick fixes** (issue 7): hours, image, logo, remove `PhysicalTherapy`, align address and FAQ text.
 6. **Head basics** (issue 11): canonical, Open Graph, favicon files, robots.txt, sitemap.xml.
@@ -206,7 +207,7 @@ Each page needs genuinely useful, distinct content (not the same text with a dif
 | URL | Target searches | Content |
 |---|---|---|
 | `/icbc-massage-burnaby/` | ICBC massage Burnaby, RMT after car accident Burnaby | How ICBC massage coverage works, what to bring, no referral needed early on, what a first visit looks like, ICBC FAQ, Book + Call |
-| `/direct-billing/` | Pacific Blue Cross / Sun Life / GreenShield RMT Burnaby | Which plans you bill, how to check coverage, what you need at booking |
+| `/direct-billing/` | Pacific Blue Cross / Sun Life / GreenShield (and your other plans) RMT Burnaby | Every plan you bill, how to check coverage, what you need at booking |
 | `/massage-therapy-edmonds/` | massage therapy near Edmonds, RMT near Highgate / Edmonds SkyTrain | Getting there by SkyTrain and car, parking, building access, nearby areas (Highgate, Edmonds, South Burnaby, New Westminster) |
 | Optional: `/sports-massage-burnaby/` or `/lifting-injuries/` | strength athlete, weightlifting injury RMT | Your strength sports background and approach (fits your reviews well) |
 
@@ -247,12 +248,12 @@ I didn't guess any of these:
 
 1. **Jane booking URL:** the site uses `https://risebewellness.janeapp.com/#/staff_member/21`, with treatment IDs 42, 44, 117 and 118 for 45, 60, 75 and 90 minutes. Are these correct and current? Is there a separate ICBC treatment link?
 2. **Phone number:** the site lists 604-817-0880. Is this your direct line or the clinic's? Can patients text it?
-3. **Hours:** your exact start and end times on Wednesdays and Fridays, and anything else (occasional Saturdays, holiday closures).
+3. **Hours:** Saturday is 8am to 2pm (thanks). I still need your exact start and end times on Wednesdays and Fridays, and any holiday closures.
 4. **GA4 Measurement ID** (G-XXXXXXX), or should I walk you through creating a property?
 5. **Google Ads:** the Ads customer ID and whether it's already linked to GA4. Any existing conversion actions?
 6. **Jane tracking:** who at Rise & Be Wellness has Jane admin access, and would they turn on Jane's GA4 / Google Ads tracking?
 7. **Google Business Profile:** the exact business name, address line and primary category as they appear on the profile, plus the full Google Maps link. Is the profile under Groundworks Therapy or Rise & Be Wellness?
-8. **Insurers:** is the list exactly Sun Life, GreenShield and Pacific Blue Cross, or are there others (Canada Life, Manulife, etc.)?
+8. **Direct billing plans:** you're approved for more than Sun Life, GreenShield and Pacific Blue Cross. Please send the full list (for example Canada Life, Manulife, Desjardins, Blue Cross, Equitable, Medavie, Beneva, ClaimSecure, Johnson, Chambers), exactly as you'd like them named.
 9. **Review count and rating** on Google, and whether you're comfortable featuring reviews given the College's advertising rules.
 10. **Deployment:** is Cloudflare deploying from the `main` branch automatically? Can you check whether `groundworkstherapy.ca/index2.html` loads?
 11. **Share image:** a photo you'd like used when the site is shared (otherwise I'll use the treatment room photo with the logo).
