@@ -1,6 +1,6 @@
 # Groundworks Therapy website
 
-Website for Groundworks Therapy (groundworkstherapy.ca), the registered massage therapy practice of Ben Tsang, RMT. Ben treats patients at Rise & Be Wellness, Unit 800, 7300 Edmonds St, Burnaby, BC, on Wednesdays and Fridays (8:30am to 8:45pm) and Saturdays (8am to 2pm). Bookings go through Jane App. ICBC claims accepted. Direct billing to the extended health plans listed below.
+Website for Groundworks Therapy (groundworkstherapy.ca), the registered massage therapy practice of Ben Tsang, RMT. Ben treats patients at Rise & Be Wellness, Unit 800, 7300 Edmonds St, Burnaby, BC, on Wednesdays and Fridays (8:30am to 8:45pm) and Saturdays (8am to 2pm), including stat holidays; time off is simply blocked in Jane, so the site never needs closure notices. Before 9am, after 5pm and on weekends, Ben meets patients in the building lobby; from 9am to 5pm on weekdays, patients check in at the 8th floor front desk. Bookings go through Jane App. ICBC claims accepted. Direct billing to the extended health plans listed below.
 
 ## Direct billing plans (from Ben's Jane insurer list, December 2026)
 

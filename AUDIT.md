@@ -92,10 +92,10 @@ Effort: **S** = under an hour, **M** = a few hours, **L** = a day or more.
 
 ### 6. Your days and hours aren't on the page, and the building hours look like clinic hours
 
-- **What's wrong:** Nothing says Ben is in Wednesdays and Fridays (8:30am to 8:45pm) and Saturdays (8am to 2pm). The Visit section has a gold-topped card reading "Regular hours: Mon–Fri · 8:30am – 5:00pm". That's the Regus front desk's hours, but it reads like your opening hours.
+- **What's wrong:** Nothing says Ben is in Wednesdays and Fridays (8:30am to 8:45pm) and Saturdays (8am to 2pm). The Visit section has a gold-topped card reading "Regular hours: Mon–Fri · 8:30am – 5:00pm". That's meant as the building's front desk hours, but it reads like your opening hours. It's also out of date: you meet patients in the lobby before 9am, so the cut-off should be 9am, not 8:30.
 - **Why it matters:** Patients may expect Monday appointments and bounce off Jane when there aren't any. Google also compares your website hours with your Google Business Profile, and a mismatch weakens local trust.
-- **Evenings and Saturdays need extra care:** the site says the lobby and elevators are locked after 5pm on weekdays and all weekend. That covers every Saturday patient and every Wednesday and Friday appointment from 5pm to 8:45pm, roughly half your bookable time. Those patients have to wait at the ground-floor elevators to be brought up. That should be stated clearly in the booking flow area and the Visit section, not only in the after-hours card. Saturday morning is also a strong slot for people who work weekdays, so it's worth highlighting.
-- **Fix:** Add "Wed and Fri 8:30am to 8:45pm, Sat 8am to 2pm" near the top and in the Visit section, and mention evening and Saturday availability (a real draw for people who work office hours). Rename the access cards to "Front desk staffed (Mon to Fri, 8:30 to 5)" and so on. Add `openingHoursSpecification` to the schema.
+- **Arrival needs to be clearer:** before 9am, after 5pm and all weekend, you meet patients in the building lobby. That covers every Saturday patient and every Wednesday and Friday appointment before 9am or from 5pm to 8:45pm, roughly half your bookable time. Say it plainly in one place near the hours ("Before 9am, after 5pm and on weekends, I'll meet you in the lobby at 7300 Edmonds") and in the Visit section, not only in the after-hours card. Saturday morning is also a strong slot for people who work weekdays, so it's worth highlighting.
+- **Fix:** Add "Wed and Fri 8:30am to 8:45pm, Sat 8am to 2pm" near the top and in the Visit section, and mention evening and Saturday availability (a real draw for people who work office hours). Simplify the access cards to two: "Weekdays 9am to 5pm: check in at the 8th floor front desk" and "Before 9am, after 5pm, weekends and stat holidays: I'll meet you in the lobby". Check the stat holiday wording with what actually happens at the building. Add `openingHoursSpecification` to the schema.
 - **Effort:** S
 
 ### 7. The schema is valid but thin, and has a couple of risky details
@@ -248,7 +248,7 @@ I didn't guess any of these:
 
 1. **Jane booking URL:** the site uses `https://risebewellness.janeapp.com/#/staff_member/21`, with treatment IDs 42, 44, 117 and 118 for 45, 60, 75 and 90 minutes. Are these correct and current? Is there a separate ICBC treatment link?
 2. **Phone number:** the site lists 604-817-0880. Is this your direct line or the clinic's? Can patients text it?
-3. **Hours:** answered: Wed and Fri 8:30am to 8:45pm, Sat 8am to 2pm. Still useful: any regular holiday closures.
+3. **Hours:** answered: Wed and Fri 8:30am to 8:45pm, Sat 8am to 2pm, open on stat holidays (anything unavailable is simply blocked in Jane). Lobby meeting before 9am, after 5pm and on weekends.
 4. **GA4 Measurement ID** (G-XXXXXXX), or should I walk you through creating a property?
 5. **Google Ads:** the Ads customer ID and whether it's already linked to GA4. Any existing conversion actions?
 6. **Jane tracking:** who at Rise & Be Wellness has Jane admin access, and would they turn on Jane's GA4 / Google Ads tracking?
