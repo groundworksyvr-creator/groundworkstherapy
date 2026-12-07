@@ -47,6 +47,15 @@ On the site, lead with the best-known names (Sun Life, Manulife, Canada Life, Gr
 - UV Insurance
 
 
+## How the site is organized
+
+- `index.html` (home), plus one folder per inner page, each with its own `index.html`: `icbc-massage-burnaby/`, `direct-billing/`, `massage-therapy-edmonds/`, `privacy/`. Cloudflare serves them at clean URLs like `/direct-billing/`.
+- `styles.css` holds all styles; `site.js` holds all shared scripts (menu, FAQ, sticky Book/Call bar, YouTube click-to-play, analytics). The home page review carousel script stays inline in `index.html`.
+- The nav, footer and sticky bar are repeated in every page. **When you change one, change it in all five files.** Same for the business details in each page's schema block (address, hours, phone, prices).
+- GA4: put the Measurement ID in `GA_ID` at the top of `site.js`. Events: `book_click`, `phone_click`, `email_click`, `review_click`, `map_click`, `video_play`.
+- Google Business Profile: "Groundworks Therapy, 7300 Edmonds St #800, Burnaby, BC". Keep the address written this way in copy and schema. Maps link: https://maps.google.com/?cid=2450332028081445565
+- Add any new page to `sitemap.xml`.
+
 ## Project rules
 
 - Keep it simple static HTML. Do not add any dependency, build tool, framework, package.json or third-party script without asking Ben first.

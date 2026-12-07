@@ -306,3 +306,42 @@ Still open from the Phase 1 list:
 - **Address format (question 7):** the schema and page still use the existing address wording. Once you send the exact Google Business Profile address and the full Maps link, I'll match them.
 - **Reviews (issue 14, question 9):** left as they were, pending your check of the College's rules on testimonials.
 - **Phase 3:** GA4 and Google Ads tracking, privacy policy, landing pages, full YouTube section.
+
+---
+
+## Phase 3 results (7 December 2026)
+
+New pages (each with its own title, description, breadcrumbs, schema and FAQ where useful):
+
+| Page | Targets |
+|---|---|
+| `/icbc-massage-burnaby/` | ICBC massage Burnaby: how it works, what treatment looks like, what to bring, ICBC questions |
+| `/direct-billing/` | Plan-name searches: all 39 plans, how direct billing works, checking coverage, billing questions |
+| `/massage-therapy-edmonds/` | Massage therapy near Edmonds: address, hours, parking, getting in at each time of day, first visit |
+| `/privacy/` | Plain-language privacy policy covering booking, contact, analytics and videos (needed before turning on GA4) |
+
+Site-wide:
+
+- Styles and scripts moved to shared `styles.css` and `site.js`.
+- New nav with the inner pages and a Menu button on phones and tablets; footer links to every page.
+- Address matched to the Google Business Profile ("7300 Edmonds St #800"); every Maps link uses the permanent place link.
+- Schema on every page: business (with hours, prices, logo, map), Ben as a Person, website, plus page and breadcrumb data; FAQ schema built from each page's visible FAQ.
+- GA4 tracking built and tested (with a test ID): `book_click` (with `cta_location` and `session_length`), `phone_click`, `email_click`, `review_click`, `map_click`, `video_play`. **It stays off until a GA4 ID is added to `site.js`.**
+- `sitemap.xml` lists all five pages.
+
+Lighthouse (mobile, local test): home 99/100/100/100; every inner page 100/100/100/100.
+
+### Turning on tracking and linking it to Google Ads
+
+1. Create a GA4 property for groundworkstherapy.ca (or use your existing one) and copy the Measurement ID (starts with `G-`).
+2. Send it to me, or paste it into `var GA_ID = '';` at the top of `site.js`.
+3. In GA4, Admin, Events: mark `book_click` and `phone_click` as key events once they've appeared (usually within a day).
+4. In Google Ads, Tools, Conversions, Import, Google Analytics 4: import those two key events. Link GA4 and Ads under GA4 Admin, Product links, if not already linked.
+5. Optional: ask Rise &amp; Be Wellness whether their Jane account can turn on its own GA4 / Google Ads tracking, so completed bookings are counted, not just clicks on Book.
+
+### Still open
+
+- **GA4 Measurement ID** (tracking is off until then).
+- **YouTube exercise videos:** I couldn't browse your channel from here. Send the video links you want featured and I'll add an exercise section with click-to-play videos and video schema (which needs each video's title, description and upload date).
+- **Reviews and the College's testimonial rules** (issue 14).
+- **Copy to check before merging:** the ICBC page's general statements about ICBC coverage (no referral for most claims, passengers and pedestrians covered, seeing other practitioners) are written cautiously and point people to their adjuster, but please read them over. Same for the billing page answers ("you pay the difference at your visit", "I'll give you a receipt if your plan isn't listed", second plans) and the privacy policy.
