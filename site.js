@@ -1,25 +1,25 @@
 /* Groundworks Therapy shared scripts. Plain JavaScript, no libraries. */
 
-/* ---------- Analytics (Google Tag Manager) ----------
-   Loads Groundworks Therapy's Tag Manager container. GA4 and Google Ads tags are set up
-   inside Tag Manager (tagmanager.google.com), not here. Set GTM_ID to '' to turn tracking off. */
-var GTM_ID = 'GTM-WSZ5SR6H';
+/* ---------- Analytics (Google Analytics 4) ----------
+   Sends page views and the click events below straight to GA4.
+   Set GA_ID to '' to turn tracking off. Do not also load GA4 through Tag Manager,
+   or every visit is counted twice. */
+var GA_ID = 'G-415VFV5JD9';
 
 window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
 (function(){
-  if(!GTM_ID) return;
-  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  if(!GA_ID) return;
   var s=document.createElement('script'); s.async=true;
-  s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
+  s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
   document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', GA_ID);
 })();
 
-/* Send a custom event to Tag Manager, e.g. {event:'book_click', cta_location:'hero'} */
+/* Send a custom event to GA4, e.g. gwTrack('book_click', {cta_location:'hero'}) */
 function gwTrack(name, params){
-  if(!GTM_ID) return;
-  var data={event:name, cta_location:undefined, session_length:undefined, topic:undefined, action:undefined, video_id:undefined};
-  for(var k in params) data[k]=params[k];
-  window.dataLayer.push(data);
+  if(GA_ID) gtag('event', name, params||{});
 }
 
 /* Where on the page a link was tapped: nav, hero, sticky, footer, or the section id */

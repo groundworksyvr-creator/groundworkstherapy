@@ -326,7 +326,7 @@ Site-wide:
 - New nav with the inner pages and a Menu button on phones and tablets; footer links to every page.
 - Address matched to the Google Business Profile ("7300 Edmonds St #800"); every Maps link uses the permanent place link.
 - Schema on every page: business (with hours, prices, logo, map), Ben as a Person, website, plus page and breadcrumb data; FAQ schema built from each page's visible FAQ.
-- GA4 tracking built and tested (with a test ID): `book_click` (with `cta_location` and `session_length`), `phone_click`, `email_click`, `review_click`, `map_click`, `video_play`. **It stays off until a GA4 ID is added to `site.js`.**
+- GA4 tracking built and tested: `book_click` (with `cta_location` and `session_length`), `phone_click`, `email_click`, `review_click`, `map_click`, `video_play`. Now live with `G-415VFV5JD9` (see the tracking setup section below).
 - `sitemap.xml` lists all five pages.
 
 Lighthouse (mobile, local test): home 99/100/100/100; every inner page 100/100/100/100.
@@ -348,15 +348,16 @@ Lighthouse (mobile, local test): home 99/100/100/100; every inner page 100/100/1
 
 ---
 
-## Tracking setup with Google Tag Manager (container GTM-WSZ5SR6H)
+## Tracking setup: GA4 directly (G-415VFV5JD9)
 
-The site now loads your Tag Manager container on every page and sends each tap as a custom event. Nothing reaches GA4 or Google Ads until these tags are set up and **published** in Tag Manager:
+Ben chose to load GA4 directly instead of through Tag Manager. Every page sends page views to GA4 property `G-415VFV5JD9`, plus these events: `book_click` (with `cta_location` and `session_length`), `phone_click`, `email_click` (with `topic`), `review_click`, `map_click` and `video_play`.
 
-1. **GA4 base tag:** In Tag Manager, add a **Google tag** with your GA4 Measurement ID (starts with `G-`), triggered on **All Pages**. Skip this if the container already has one.
-2. **Variables:** add Data Layer Variables named `cta_location`, `session_length`, `topic`, `action` and `video_id`.
-3. **One event tag for all clicks:** add a **GA4 Event** tag with Event Name `{{Event}}` and those five parameters. Trigger: Custom Event, event name `^(book_click|phone_click|email_click|review_click|map_click|video_play)$`, with "Use regex matching" ticked.
-4. **Preview, then Submit/Publish** the container.
-5. In GA4 (Admin, Events), mark `book_click` and `phone_click` as **key events** once they show up.
-6. Link GA4 to Google Ads and import those two key events as conversions (Google Ads, Goals, Conversions, Import, Google Analytics 4).
+After the pull request is merged:
+
+1. **Check it's working:** open groundworkstherapy.ca on your phone, tap Book and Call, then look in GA4 under Reports, Realtime. The events should show up within a minute or two.
+2. **Mark key events:** in GA4, Admin, Events (or Key events), mark `book_click` and `phone_click` as key events. Events only appear in that list after they've happened at least once, so this may need to wait a day.
+3. **Link Google Ads:** GA4 Admin, Product links, Google Ads links, and link your Ads account.
+4. **Import conversions:** in Google Ads, Goals, Conversions, New conversion action, Import, Google Analytics 4 properties. Pick `book_click` and `phone_click`.
+5. **Tag Manager:** make sure neither container (GTM-WSZ5SR6H, GTM-MJSJNRHT) is also sending GA4 for this site, or visits get counted twice. The site no longer loads Tag Manager at all.
 
 Videos: the fourth video (ZelEFcFQBlo) is added. Video schema still needs each video's title, a one-line description and upload date, which couldn't be read from this environment.
