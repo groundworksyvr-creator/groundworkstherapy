@@ -62,6 +62,7 @@ On the site, lead with the best-known names (Sun Life, Manulife, Canada Life, Gr
 - Keep it simple static HTML. Do not add any dependency, build tool, framework, package.json or third-party script without asking Ben first.
 - The site deploys as Cloudflare static assets (`wrangler.jsonc`, assets directory `./`). Every file in the repo root can end up publicly served, so do not leave drafts, notes or old copies (like `index2.html`) where they would be published unless `.assetsignore` excludes them.
 - Ask before guessing business facts (hours, phone, booking URLs, insurer list, tracking IDs).
+- **Never show Ben's phone number as visible text.** Use `tel:+16048170880` links labelled "Call Ben" or "Call" so the number only appears in the dialler when tapped. The `telephone` field in the schema stays (it isn't displayed on the page).
 
 ## Brand rules
 
