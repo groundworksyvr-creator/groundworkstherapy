@@ -1,6 +1,51 @@
 # Groundworks Therapy website
 
-Website for Groundworks Therapy (groundworkstherapy.ca), the registered massage therapy practice of Ben Tsang, RMT. Ben treats patients at Rise & Be Wellness, Unit 800, 7300 Edmonds St, Burnaby, BC, on Wednesdays, Fridays and Saturdays (Saturday 8am to 2pm; Wednesday and Friday times to be confirmed). Bookings go through Jane App. Direct billing to Sun Life, GreenShield, Pacific Blue Cross and other extended health plans (full list to be confirmed with Ben); ICBC claims accepted.
+Website for Groundworks Therapy (groundworkstherapy.ca), the registered massage therapy practice of Ben Tsang, RMT. Ben treats patients at Rise & Be Wellness, Unit 800, 7300 Edmonds St, Burnaby, BC, on Wednesdays and Fridays (8:30am to 8:45pm) and Saturdays (8am to 2pm). Bookings go through Jane App. ICBC claims accepted. Direct billing to the extended health plans listed below.
+
+## Direct billing plans (from Ben's Jane insurer list, December 2026)
+
+On the site, lead with the best-known names (Sun Life, Manulife, Canada Life, GreenShield, Pacific Blue Cross, Desjardins, iA, Beneva, Medavie, Equitable Life, Empire Life) and show the full list in an expandable block or on the direct billing page.
+
+- Alberta Blue Cross
+- Benefit Plan Administrators (BPA)
+- Beneva
+- Canada Life
+- Canada Life, Public Service Health Care Plan
+- Canadian Construction Workers Union
+- Chambers of Commerce Group Insurance
+- CINUP
+- ClaimSecure
+- Coughlin & Associates
+- Cowan
+- D.A. Townley
+- Desjardins
+- Empire Life
+- Equitable Life
+- First Canadian
+- GMS (Carriers 49 and 50)
+- GreenShield (GSC)
+- GroupHEALTH
+- GroupSource
+- iA (Industrial Alliance)
+- Johnson Inc.
+- Johnston Group
+- LiUNA Local 183
+- LiUNA Local 506
+- Manion
+- Manulife
+- Maximum Benefit
+- MDM Insurance Services
+- Medavie
+- Pacific Blue Cross
+- People Corporation
+- RWAM Insurance Administrators
+- Simply Benefits
+- SSQ
+- Sun Life
+- TELUS AdjudiCare
+- Union Benefits
+- UV Insurance
+
 
 ## Project rules
 
