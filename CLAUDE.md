@@ -53,7 +53,7 @@ On the site, lead with the best-known names (Sun Life, Manulife, Canada Life, Gr
 - `styles.css` holds all styles; `site.js` holds all shared scripts (menu, FAQ, sticky Book/Call bar, YouTube click-to-play, analytics). The home page review carousel script stays inline in `index.html`.
 - The nav, footer and sticky bar are repeated in every page. **When you change one, change it in all five files.** Same for the business details in each page's schema block (address, hours, phone, prices).
 - Tracking: GA4 loaded directly (no Tag Manager), Measurement ID `G-415VFV5JD9`, set as `GA_ID` at the top of `site.js` (set it to '' to turn tracking off). Don't also load GA4 through a Tag Manager container, or visits are counted twice. Custom events: `book_click` (`cta_location`, `session_length`), `phone_click`, `email_click` (`topic`), `review_click` (`action`), `map_click`, `video_play` (`video_id`). Google Ads conversions are imported from GA4 key events.
-- Videos on the home page (click-to-play, `youtube-nocookie.com`): fzdY-p-Fjpc, ZelEFcFQBlo (wide), lFi7RQOIiIk, EPL2LL5SORU (Shorts).
+- Videos on the home page (click-to-play, `youtube-nocookie.com`): "Hooklying Breathing" fzdY-p-Fjpc and "Hooklying Hip Shift" ZelEFcFQBlo (wide); "Right Foot Elevated Right AF ER" lFi7RQOIiIk and "Early Propulsion Left Stance AF IR" EPL2LL5SORU (Shorts).
 - Google Business Profile: "Groundworks Therapy, 7300 Edmonds St #800, Burnaby, BC". Keep the address written this way in copy and schema. Maps link: https://maps.google.com/?cid=2450332028081445565
 - Add any new page to `sitemap.xml`.
 
