@@ -345,3 +345,18 @@ Lighthouse (mobile, local test): home 99/100/100/100; every inner page 100/100/1
 - **YouTube exercise videos:** I couldn't browse your channel from here. Send the video links you want featured and I'll add an exercise section with click-to-play videos and video schema (which needs each video's title, description and upload date).
 - **Reviews and the College's testimonial rules** (issue 14).
 - **Copy to check before merging:** the ICBC page's general statements about ICBC coverage (no referral for most claims, passengers and pedestrians covered, seeing other practitioners) are written cautiously and point people to their adjuster, but please read them over. Same for the billing page answers ("you pay the difference at your visit", "I'll give you a receipt if your plan isn't listed", second plans) and the privacy policy.
+
+---
+
+## Tracking setup with Google Tag Manager (container GTM-WSZ5SR6H)
+
+The site now loads your Tag Manager container on every page and sends each tap as a custom event. Nothing reaches GA4 or Google Ads until these tags are set up and **published** in Tag Manager:
+
+1. **GA4 base tag:** In Tag Manager, add a **Google tag** with your GA4 Measurement ID (starts with `G-`), triggered on **All Pages**. Skip this if the container already has one.
+2. **Variables:** add Data Layer Variables named `cta_location`, `session_length`, `topic`, `action` and `video_id`.
+3. **One event tag for all clicks:** add a **GA4 Event** tag with Event Name `{{Event}}` and those five parameters. Trigger: Custom Event, event name `^(book_click|phone_click|email_click|review_click|map_click|video_play)$`, with "Use regex matching" ticked.
+4. **Preview, then Submit/Publish** the container.
+5. In GA4 (Admin, Events), mark `book_click` and `phone_click` as **key events** once they show up.
+6. Link GA4 to Google Ads and import those two key events as conversions (Google Ads, Goals, Conversions, Import, Google Analytics 4).
+
+Videos: the fourth video (ZelEFcFQBlo) is added. Video schema still needs each video's title, a one-line description and upload date, which couldn't be read from this environment.

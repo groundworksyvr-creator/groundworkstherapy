@@ -1,23 +1,25 @@
 /* Groundworks Therapy shared scripts. Plain JavaScript, no libraries. */
 
-/* ---------- Analytics (GA4) ----------
-   Paste your GA4 Measurement ID between the quotes, for example 'G-AB12CD34EF'.
-   While it is empty, nothing is loaded and nothing is tracked. */
-var GA_ID = '';
+/* ---------- Analytics (Google Tag Manager) ----------
+   Loads Groundworks Therapy's Tag Manager container. GA4 and Google Ads tags are set up
+   inside Tag Manager (tagmanager.google.com), not here. Set GTM_ID to '' to turn tracking off. */
+var GTM_ID = 'GTM-WSZ5SR6H';
 
+window.dataLayer = window.dataLayer || [];
 (function(){
-  if(!GA_ID) return;
+  if(!GTM_ID) return;
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
   var s=document.createElement('script'); s.async=true;
-  s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+  s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
   document.head.appendChild(s);
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){ dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', GA_ID);
 })();
 
+/* Send a custom event to Tag Manager, e.g. {event:'book_click', cta_location:'hero'} */
 function gwTrack(name, params){
-  if(GA_ID && window.gtag) window.gtag('event', name, params||{});
+  if(!GTM_ID) return;
+  var data={event:name, cta_location:undefined, session_length:undefined, topic:undefined, action:undefined, video_id:undefined};
+  for(var k in params) data[k]=params[k];
+  window.dataLayer.push(data);
 }
 
 /* Where on the page a link was tapped: nav, hero, sticky, footer, or the section id */
