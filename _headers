@@ -1,0 +1,9 @@
+# Cache images and icons for 30 days (rename a file if you replace it and need the change to show at once)
+/images/*
+  Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=2592000
+/favicon-32.png
+  Cache-Control: public, max-age=2592000
+/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000

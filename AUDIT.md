@@ -264,3 +264,45 @@ I didn't guess any of these:
 
 Lighthouse HTML reports and screenshots from this run are in the session scratchpad (temporary, not committed):
 `/tmp/claude-0/s/391822906374/scratchpad/lh-mobile.report.html`, `/tmp/claude-0/s/391822906374/scratchpad/lh-desktop.report.html`, `/tmp/claude-0/s/391822906374/scratchpad/fold-390.png`.
+
+---
+
+## Phase 2 results (7 December 2026)
+
+Same local test setup as Phase 1 (no Cloudflare compression, so live numbers should be as good or better).
+
+| | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Mobile, before | 55 | 96 | 100 | 100 |
+| **Mobile, after** | **100** | **100** | **100** | **100** |
+| Desktop, before | 73 | 96 | 100 | 100 |
+| **Desktop, after** | **100** | **100** | **100** | **100** |
+
+| Mobile metric | Before | After |
+|---|---|---|
+| First Contentful Paint | 12.3 s | 1.0 s |
+| Largest Contentful Paint | 13.6 s | 1.3 s |
+| Page weight | 2,247 KB | 210 KB |
+| `index.html` size | 2.2 MB | 66 KB |
+
+What changed:
+
+- **Images** moved to `/images/` as resized WebP with sizes set; favicon files, apple-touch icon and a 1200x630 share image added. Logo is no longer embedded three times.
+- **Hero**: H1 now reads "Registered Massage Therapy in Burnaby" above the "Assess. Treat. Rebuild." tagline; a facts line with location, hours and direct billing; Book and Call buttons and an ICBC link, all above the fold on a 360px phone. The emblem is hidden on phones and the hero no longer waits for JavaScript.
+- **Sticky Book / Call bar** on phones once the hero scrolls away. Phone number added to the desktop nav.
+- **Direct billing block** under the rates naming the main plans, with all 39 plans in an expandable list. New FAQ answers for billing and hours.
+- **Hours** (Wed and Fri 8:30am to 8:45pm, Sat 8am to 2pm) in the hero, Visit section, footer, FAQ and schema. Arrival cards rewritten for 9am to 5pm front desk vs lobby meeting.
+- **ICBC**: heading is now "ICBC massage therapy in Burnaby", with Call and Email buttons.
+- **Title, meta description, canonical, Open Graph tags, robots.txt and sitemap.xml.**
+- **Schema** rebuilt: business with hours, image, logo, map, offers and prices; Ben as a Person; FAQ schema generated from the visible FAQ so it always matches. `PhysicalTherapy` removed.
+- **Fonts** trimmed to two variable font files and no longer block the first paint.
+- **Accessibility**: darker gold (`#7D601C`) for small text on light backgrounds; review carousel has previous, next and pause buttons, stops rotating when someone uses it, and only announces changes then.
+- **YouTube**: click-to-play thumbnails using `youtube-nocookie.com`; the player only loads when tapped.
+- **Copy**: every em dash removed; rate cards open Jane in the same tab like every other Book button.
+- **Deployment**: `index2.html` deleted, `.assetsignore` keeps `*.md`, `wrangler.jsonc` and `.git` off the site, `_headers` caches images for 30 days.
+
+Still open from the Phase 1 list:
+
+- **Address format (question 7):** the schema and page still use the existing address wording. Once you send the exact Google Business Profile address and the full Maps link, I'll match them.
+- **Reviews (issue 14, question 9):** left as they were, pending your check of the College's rules on testimonials.
+- **Phase 3:** GA4 and Google Ads tracking, privacy policy, landing pages, full YouTube section.

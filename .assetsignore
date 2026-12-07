@@ -1,0 +1,9 @@
+# Files Cloudflare should NOT publish (the whole repo folder is the site)
+.git
+.github
+.claude
+.wrangler
+node_modules
+*.md
+wrangler.jsonc
+.assetsignore
