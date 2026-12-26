@@ -197,11 +197,18 @@
   .video-ph span{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,242,234,.75);}
   @media(max-width:900px){.video-grid{grid-template-columns:1fr 1fr;}.vcard-wide{grid-column:1/-1;}}
   @media(max-width:520px){.video-grid{grid-template-columns:1fr;}.video.video-short{max-width:360px;margin:0 auto;}}
-  /* Six videos: the wide one shares the first row with a short, then four shorts */
-  .video-grid-6{grid-template-columns:repeat(4,1fr);}
-  .video-grid-6 .vcard-wide{grid-column:span 3;}
-  @media(max-width:900px){.video-grid-6{grid-template-columns:repeat(6,1fr);}.video-grid-6 .vcard-wide{grid-column:1/-1;}.video-grid-6 .vcard-short{grid-column:span 2;}.video-grid-6 .vcard-short:nth-last-child(2){grid-column:2/span 2;}}
-  @media(max-width:520px){.video-grid-6{grid-template-columns:1fr 1fr;gap:14px;}.video-grid-6 .vcard-short,.video-grid-6 .vcard-short:nth-last-child(2){grid-column:span 1;}.video-grid-6 .video.video-short{max-width:none;}.video-grid-6 .vcard-short figcaption{flex-direction:column;align-items:flex-start;gap:0;}.video-grid-6 .vcard-short:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center;}}
+  /* Home page videos: two explainers, three exercises, then shorts behind a toggle */
+  .vgroup{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.25;color:var(--ink);margin:0 0 20px;}
+  .video-grid + .vgroup{margin-top:52px;}
+  .video-grid-2{grid-template-columns:1fr 1fr;}
+  .video-grid-3{grid-template-columns:repeat(3,1fr);}
+  .video-grid-2 .vcard-wide,.video-grid-3 .vcard-wide{grid-column:auto;}
+  .vcard .vdesc{flex:1 1 100%;margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--muted);}
+  .vmore{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;}
+  .vmore summary{cursor:pointer;font-weight:600;color:var(--green);min-height:44px;padding:10px 0;}
+  .vmore > p{margin:4px 0 20px;font-size:15.5px;color:var(--muted);}
+  .video-grid-shorts{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:700px){.video-grid-2,.video-grid-3{grid-template-columns:1fr;}.video-grid-shorts{grid-template-columns:1fr 1fr;gap:14px;}.video-grid-shorts .video.video-short{max-width:none;}.video-grid-shorts .vcard figcaption{flex-direction:column;align-items:flex-start;gap:0;}}
 
   /* FAQ */
   .faq{max-width:860px;margin:0 auto;}
